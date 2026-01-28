@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dynamic Product Filter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8fafc;
+      padding: 30px;
+    }
+
+    h2 {
+      margin-bottom: 10px;
+    }
+
+    .filter {
+      margin-bottom: 20px;
+    }
+
+    select {
+      padding: 8px 12px;
+      font-size: 16px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    .grid {
+      display: grid;
+      grid/compiler: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .price {
+      font-weight: bold;
+      margin-top: 5px;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 4px 10px;
+      font-size: 12px;
+      border-radius: 20px;
+      color: white;
+    }
+
+    .electronics {
+      background: #2563eb;
+    }
+
+    .clothing {
+      background: #60a5fa;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Product Filter</h2>
+
+  <div class="filter">
+    Filter by: 
+    <select id="category" onchange="filterProducts()">
+      <option value="all">All Products</option>
+      <option value="electronics">Electronics</option>
+      <option value="clothing">Clothing</option>
+    </select>
+  </div>
+
+  <div id="productGrid" class="grid"></div>
+
+  <script>
+    const products = [
+      { name: "Wireless Headphones", price: 129.99, category: "electronics" },
+      { name: "Cotton T-Shirt", price: 24.99, category: "clothing" },
+      { name: "Bluetooth Speaker", price: 89.99, category: "electronics" },
+      { name: "Denim Jeans", price: 59.99, category: "clothing" }
+    ];
+
+    function displayProducts(list) {
+      const grid = document.getElementById("productGrid");
+      grid.innerHTML = "";
+
+      list.forEach(product => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        card.innerHTML = `
+          <h3>${product.name}</h3>
+          <div class="price">$${product.price}</div>
+          <span class="tag ${product.category}">${product.category}</span>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    function filterProducts() {
+      const selected = document.getElementById("category").value;
+
+      if (selected === "all") {
+        displayProducts(products);
+      } else {
+        const filtered = products.filter(p => p.category === selected);
+        displayProducts(filtered);
+      }
+    }
+
+    // Show all products on page load
+    displayProducts(products);
+  </script>
+
+</body>
+</html>
